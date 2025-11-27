@@ -1,82 +1,149 @@
 <!doctype html>
 <html lang="es">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OserTravel - Expertos en Viajes</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  </head>
-  <body>
-    
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-md">
-      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-        <a href="#" class="text-2xl font-black text-oser-dark tracking-tighter">
-          Oser<span class="text-blue-600">Travel</span>.
-        </a>
-        
-        <ul class="hidden md:flex space-x-8 font-bold text-sm text-oser-dark items-center">
-          <li><a href="#inicio" class="hover:text-oser-blue transition">INICIO</a></li>
-          <li><a href="#destinos" class="hover:text-oser-blue transition">DESTINOS</a></li>
-          <li><a href="#paquetes" class="hover:text-oser-blue transition">PAQUETES</a></li>
-          <li><a href="#experiencias" class="hover:text-oser-blue transition">TRÁMITES EN VIVO</a></li>
-          <li>
-            <a href="#contacto" class="bg-oser-blue text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-blue-800 transition">
-              AGENDAR CITA
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white shadow-md border-b border-gray-200">
+        <div class="container mx-auto px-6 py-4 flex flex-wrap justify-between items-center">
+            <a href="#" class="text-2xl font-black text-slate-900 tracking-tighter hover:text-blue-800 transition">
+                Oser<span class="text-blue-700">Travel</span>.
             </a>
-          </li>
-        </ul>
-      </div>
+
+            <ul class="flex flex-wrap gap-4 md:gap-8 font-bold text-sm text-slate-800 items-center mt-2 md:mt-0">
+                <li><a href="#inicio" class="hover:text-blue-700 transition">INICIO</a></li>
+                <li><a href="#servicios" class="hover:text-blue-700 transition">SERVICIOS</a></li>
+                <li><a href="#destinos" class="hover:text-blue-700 transition">DESTINOS</a></li>
+                <li><a href="#paquetes" class="hover:text-blue-700 transition">PAQUETES</a></li>
+                <li><a href="#experiencias" class="hover:text-blue-700 transition">EN VIVO</a></li>
+                <li>
+                    <a href="#contacto"
+                        class="bg-blue-900 text-white px-5 py-2 rounded-full font-bold shadow-lg hover:bg-blue-800 transition">
+                        AGENDAR
+                    </a>
+                </li>
+            </ul>
+        </div>
     </nav>
 
-    <header id="inicio" class="relative h-screen flex items-center justify-center text-center text-white px-4 overflow-hidden">
+    <header id="inicio"
+        class="relative h-screen flex items-center justify-center text-center text-white px-4 overflow-hidden pt-20">
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" class="w-full h-full object-cover" alt="Travel Hero">
+            <img src="https://images.unsplash.com/photo-1502920514313-52581002a659?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                class="w-full h-full object-cover" alt="Travel Hero">
             <div class="absolute inset-0 bg-black/70"></div>
         </div>
 
         <div class="relative z-10 max-w-4xl animate-fade-in-up">
-            <span class="uppercase tracking-widest text-sm font-bold text-yellow-400 mb-4 block">Tu Agencia de Confianza</span>
-            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tight leading-tight drop-shadow-xl text-white">
-                El mundo es tuyo,<br>nosotros te llevamos.
+            <span class="uppercase tracking-widest text-sm font-bold text-yellow-400 mb-4 block">Tu Agencia de
+                Confianza</span>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tight leading-tight drop-shadow-2xl text-white">
+                Viaja Seguro,<br>Viaja con <span class="text-blue-500">Respaldo</span>
             </h1>
-            <p class="text-xl md:text-2xl mb-10 font-medium text-white drop-shadow-md max-w-2xl mx-auto">
-                Gestionamos visas, vuelos y experiencias inolvidables con respaldo garantizado.
+            <p class="text-xl md:text-2xl mb-10 font-medium text-gray-200 drop-shadow-md max-w-2xl mx-auto">
+                Olvídate de la informalidad. Gestionamos visas y paquetes con respaldo legal.
             </p>
             <div class="flex flex-col md:flex-row gap-4 justify-center">
-                <a href="#contacto" class="bg-oser-blue hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-full transition shadow-xl transform hover:scale-105">
+                <a href="#contacto"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-full transition shadow-xl transform hover:scale-105">
                     INICIAR TRÁMITE
                 </a>
             </div>
         </div>
     </header>
 
+    <section id="servicios" class="py-24 bg-white border-b border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-slate-900 mb-4">Nuestros Servicios</h2>
+                <p class="text-gray-600 font-medium max-w-2xl mx-auto">Soluciones integrales para viajeros exigentes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div
+                    class="bg-slate-50 p-8 rounded-2xl shadow-sm hover:shadow-xl transition hover:-translate-y-2 duration-300 border border-gray-100 text-center">
+                    <div
+                        class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-3xl mb-6 mx-auto">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">Visas</h3>
+                    <p class="text-gray-500 text-sm">Asesoría experta para Schengen y Americana.</p>
+                </div>
+                <div
+                    class="bg-slate-50 p-8 rounded-2xl shadow-sm hover:shadow-xl transition hover:-translate-y-2 duration-300 border border-gray-100 text-center">
+                    <div
+                        class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-3xl mb-6 mx-auto">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">Vuelos</h3>
+                    <p class="text-gray-500 text-sm">Rutas inteligentes al mejor precio.</p>
+                </div>
+                <div
+                    class="bg-slate-50 p-8 rounded-2xl shadow-sm hover:shadow-xl transition hover:-translate-y-2 duration-300 border border-gray-100 text-center">
+                    <div
+                        class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 text-3xl mb-6 mx-auto">
+                        <i class="fas fa-suitcase"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">Paquetes</h3>
+                    <p class="text-gray-500 text-sm">Todo incluido: Hotel, comida y tours.</p>
+                </div>
+                <div
+                    class="bg-slate-50 p-8 rounded-2xl shadow-sm hover:shadow-xl transition hover:-translate-y-2 duration-300 border border-gray-100 text-center">
+                    <div
+                        class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-3xl mb-6 mx-auto">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">Seguros</h3>
+                    <p class="text-gray-500 text-sm">Viaja protegido ante cualquier imprevisto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
     <section id="destinos" class="py-24 bg-white">
         <div class="container mx-auto px-6">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-black text-oser-dark mb-4">Destinos Tendencia</h2>
-                <p class="text-gray-600 font-medium">Los lugares más solicitados por nuestros viajeros este mes.</p>
+                <h2 class="text-4xl font-black text-slate-900 mb-4">Destinos Tendencia</h2>
+                <p class="text-gray-600 font-medium">Lugares verificados y seguros para viajar.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="group rounded-2xl overflow-hidden shadow-lg relative h-96 cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Australia" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+                <div
+                    class="group rounded-2xl overflow-hidden shadow-lg relative h-96 cursor-pointer transform hover:-translate-y-2 transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Australia" class="w-full h-full object-cover">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-8">
                         <h3 class="text-2xl font-bold text-white">Sydney, Australia</h3>
-                        <p class="text-gray-300 text-sm mb-2">Visas de Turismo y Estudio</p>
+                        <p class="text-gray-300 text-sm mb-2">Visas de Estudio y Trabajo</p>
                         <span class="text-yellow-400 font-bold text-lg">Desde $1,200</span>
                     </div>
                 </div>
-                <div class="group rounded-2xl overflow-hidden shadow-lg relative h-96 cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1499856871940-a09627c6dcf6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Paris" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+                <div
+                    class="group rounded-2xl overflow-hidden shadow-lg relative h-96 cursor-pointer transform hover:-translate-y-2 transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
+                        alt="Paris" class="w-full h-full object-cover">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-8">
                         <h3 class="text-2xl font-bold text-white">París, Francia</h3>
                         <p class="text-gray-300 text-sm mb-2">Visa Schengen Garantizada</p>
                         <span class="text-yellow-400 font-bold text-lg">Desde $1,450</span>
                     </div>
                 </div>
-                <div class="group rounded-2xl overflow-hidden shadow-lg relative h-96 cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1534050359320-02900022671e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cancun" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+                <div
+                    class="group rounded-2xl overflow-hidden shadow-lg relative h-96 cursor-pointer transform hover:-translate-y-2 transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1534050359320-02900022671e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Cancun" class="w-full h-full object-cover">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-8">
                         <h3 class="text-2xl font-bold text-white">Cancún, México</h3>
                         <p class="text-gray-300 text-sm mb-2">Paquetes Todo Incluido</p>
                         <span class="text-yellow-400 font-bold text-lg">Desde $890</span>
@@ -86,79 +153,122 @@
         </div>
     </section>
 
-    <section id="paquetes" class="py-24 bg-oser-light">
+    <section id="paquetes" class="py-24 bg-slate-50">
         <div class="container mx-auto px-6">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-black text-oser-dark mb-4">Paquetes Todo Incluido</h2>
-                <p class="text-gray-600 font-medium">Experiencias completas diseñadas para tu comodidad.</p>
+                <h2 class="text-4xl font-black text-slate-900 mb-4">Paquetes Limitados</h2>
+                <p class="text-gray-600 font-medium">Reserva antes de que se agoten los cupos.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
-                    <div class="h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Resort" class="w-full h-full object-cover">
+                <div
+                    class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition border border-gray-100 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=800&q=80"
+                            alt="Resort" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                            ¡Solo <span id="cupos-Caribe">5</span> cupos!
+                        </div>
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-xl text-oser-dark mb-2">Caribe Relax</h3>
-                        <ul class="text-sm text-gray-500 mb-4 space-y-1">
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Vuelos + Hotel</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Comidas Ilimitadas</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Traslados</li>
-                        </ul>
-                        <div class="flex justify-between items-center">
-                            <span class="text-oser-blue font-black text-xl">$950</span>
-                            <a href="#contacto" class="text-sm font-bold text-oser-dark underline">Reservar</a>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-xl text-slate-900 mb-2">Caribe Relax</h3>
+                            <ul class="text-sm text-gray-500 mb-4 space-y-1">
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Vuelos + Hotel</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Comidas Ilimitadas</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-blue-800 font-black text-xl">$950</span>
+                            <button onclick="abrirModalReserva('Caribe Relax')"
+                                class="btn-reservar bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-700 transition">
+                                Reservar
+                            </button>
                         </div>
                     </div>
                 </div>
-                 <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
-                    <div class="h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1520625906297-b2e8ca922094?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Disney" class="w-full h-full object-cover">
+
+                <div
+                    class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition border border-gray-100 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1597466599360-3b9775841aec?auto=format&fit=crop&w=800&q=80"
+                            alt="Disney" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                            ¡Solo <span id="cupos-Disney">5</span> cupos!
+                        </div>
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-xl text-oser-dark mb-2">Mágico Disney</h3>
-                        <ul class="text-sm text-gray-500 mb-4 space-y-1">
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Entradas Parques</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Hotel Temático</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Visa Americana</li>
-                        </ul>
-                        <div class="flex justify-between items-center">
-                            <span class="text-oser-blue font-black text-xl">$1,800</span>
-                            <a href="#contacto" class="text-sm font-bold text-oser-dark underline">Reservar</a>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-xl text-slate-900 mb-2">Mágico Disney</h3>
+                            <ul class="text-sm text-gray-500 mb-4 space-y-1">
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Entradas Parques</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Hotel Temático</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-blue-800 font-black text-xl">$1,800</span>
+                            <button onclick="abrirModalReserva('Mágico Disney')"
+                                class="btn-reservar bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-700 transition">
+                                Reservar
+                            </button>
                         </div>
                     </div>
                 </div>
-                 <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
-                    <div class="h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1491557345352-5929e343eb89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Europa" class="w-full h-full object-cover">
+
+                <div
+                    class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition border border-gray-100 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80"
+                            alt="Europa" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                            ¡Solo <span id="cupos-Europa">5</span> cupos!
+                        </div>
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-xl text-oser-dark mb-2">Eurotour 2025</h3>
-                        <ul class="text-sm text-gray-500 mb-4 space-y-1">
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>5 Países</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Guía en Español</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Seguro Viaje</li>
-                        </ul>
-                        <div class="flex justify-between items-center">
-                            <span class="text-oser-blue font-black text-xl">$2,100</span>
-                            <a href="#contacto" class="text-sm font-bold text-oser-dark underline">Reservar</a>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-xl text-slate-900 mb-2">Eurotour 2025</h3>
+                            <ul class="text-sm text-gray-500 mb-4 space-y-1">
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>5 Países</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Guía en Español</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-blue-800 font-black text-xl">$2,100</span>
+                            <button onclick="abrirModalReserva('Eurotour 2025')"
+                                class="btn-reservar bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-700 transition">
+                                Reservar
+                            </button>
                         </div>
                     </div>
                 </div>
-                 <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
-                    <div class="h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1544377033-fd489fba7df6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Crucero" class="w-full h-full object-cover">
+
+                <div
+                    class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition border border-gray-100 flex flex-col">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=800&q=80"
+                            alt="Crucero" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                            ¡Solo <span id="cupos-Crucero">5</span> cupos!
+                        </div>
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-xl text-oser-dark mb-2">Crucero Bahamas</h3>
-                        <ul class="text-sm text-gray-500 mb-4 space-y-1">
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>4 Noches</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Open Bar</li>
-                            <li><i class="fas fa-check text-green-500 mr-2"></i>Shows en Vivo</li>
-                        </ul>
-                        <div class="flex justify-between items-center">
-                            <span class="text-oser-blue font-black text-xl">$650</span>
-                            <a href="#contacto" class="text-sm font-bold text-oser-dark underline">Reservar</a>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-xl text-slate-900 mb-2">Crucero Bahamas</h3>
+                            <ul class="text-sm text-gray-500 mb-4 space-y-1">
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>4 Noches</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Open Bar</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-blue-800 font-black text-xl">$650</span>
+                            <button onclick="abrirModalReserva('Crucero Bahamas')"
+                                class="btn-reservar bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-700 transition">
+                                Reservar
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -166,95 +276,195 @@
         </div>
     </section>
 
-    <section id="contacto" class="py-24 bg-white">
+    <section id="contacto" class="py-24 bg-white border-t border-gray-100">
         <div class="container mx-auto px-6">
-            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 p-8 md:p-12">
-                
+            <div
+                class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200 p-8 md:p-12">
                 <div class="text-center mb-10">
-                    <h3 class="text-3xl font-black text-oser-dark">Inicia tu Trámite</h3>
-                    <p class="text-gray-500">Completa tus datos para recibir asesoría personalizada.</p>
+                    <h3 class="text-3xl font-black text-slate-900">Consulta General</h3>
+                    <p class="text-gray-500">¿Dudas sobre Visas o Trámites? Escríbenos aquí.</p>
                 </div>
-
                 <form id="visaForm" class="space-y-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-bold text-oser-dark mb-1">Nombres</label>
-                            <input type="text" id="nombres" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-oser-blue focus:ring-0 outline-none transition" placeholder="Ej. Juan Andrés">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-oser-dark mb-1">Apellidos</label>
-                            <input type="text" id="apellidos" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-oser-blue focus:ring-0 outline-none transition" placeholder="Ej. Pérez López">
-                        </div>
+                        <input type="text" id="nombres" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 outline-none"
+                            placeholder="Nombres">
+                        <input type="text" id="apellidos" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 outline-none"
+                            placeholder="Apellidos">
                     </div>
-
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-bold text-oser-dark mb-1">Correo Electrónico</label>
-                            <input type="email" id="correo" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-oser-blue focus:ring-0 outline-none transition" placeholder="usuario@email.com">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-oser-dark mb-1">Número de Teléfono</label>
-                            <input type="tel" id="telefono" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-oser-blue focus:ring-0 outline-none transition" placeholder="+593 99...">
-                        </div>
+                        <input type="email" id="correo" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 outline-none"
+                            placeholder="Correo">
+                        <input type="tel" id="telefono" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 outline-none"
+                            placeholder="Teléfono">
                     </div>
-
                     <div>
-                        <label class="block text-sm font-bold text-oser-dark mb-1">País de Residencia</label>
-                        <select id="pais" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-oser-blue focus:ring-0 outline-none transition cursor-pointer">
+                        <select id="pais" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 outline-none">
                             <option value="">Seleccione su país</option>
-                            </select>
+                        </select>
                     </div>
-
                     <div>
-                        <label class="block text-sm font-bold text-oser-dark mb-1">Trámite de Interés</label>
-                        <select id="tramite" required class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-oser-blue focus:ring-0 outline-none transition cursor-pointer">
-                            <option value="">Seleccione una opción</option>
+                        <select id="tramite" required
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300 outline-none">
+                            <option value="">Trámite de Interés</option>
                             <option value="Visa">Gestión de Visa</option>
-                            <option value="Paquete">Paquete Personalizado</option>
                             <option value="Seguro">Seguro de Viajes</option>
                             <option value="Otros">Otros</option>
                         </select>
                     </div>
-
-                    <div id="opciones-visa" class="hidden animate-fade-in-up">
-                        <label class="block text-sm font-bold text-oser-dark mb-1">¿Qué tipo de visa necesita?</label>
-                        <select id="tipo-visa" class="w-full px-4 py-3 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 focus:border-oser-blue focus:ring-0 outline-none transition cursor-pointer">
-                            <option value="">Seleccione tipo de Visa</option>
-                            <option value="Americana">Visa Americana (USA)</option>
-                            <option value="Schengen">Visa Schengen (Europa)</option>
-                        </select>
-                    </div>
-
-                    <div id="opciones-otros" class="hidden animate-fade-in-up">
-                        <label class="block text-sm font-bold text-oser-dark mb-1">Describa su requerimiento</label>
-                        <textarea id="detalle-otros" rows="3" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-oser-blue focus:ring-0 outline-none transition" placeholder="¿En qué podemos ayudarle?"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full bg-oser-dark hover:bg-gray-800 text-white font-bold py-4 rounded-lg shadow-lg transition transform hover:-translate-y-1 mt-6">
-                        ENVIAR SOLICITUD
-                    </button>
+                    <div id="opciones-visa" class="hidden"><select id="tipo-visa"
+                            class="w-full px-4 py-3 rounded-lg bg-blue-50 border border-blue-200">
+                            <option>Americana</option>
+                            <option>Schengen</option>
+                        </select></div>
+                    <div id="opciones-otros" class="hidden"><textarea id="detalle-otros" rows="3"
+                            class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-300"
+                            placeholder="Detalles..."></textarea></div>
+                    <button type="submit"
+                        class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-lg shadow-lg transition">ENVIAR
+                        CONSULTA</button>
                 </form>
             </div>
         </div>
     </section>
 
-    <section id="experiencias" class="py-24 bg-oser-light border-t border-gray-200">
+    <section id="experiencias" class="py-24 bg-slate-50 border-t border-gray-200">
         <div class="container mx-auto px-6">
-            <h2 class="text-3xl font-black text-oser-dark mb-2 flex items-center">
+            <h2 class="text-3xl font-black text-slate-900 mb-2 flex items-center">
                 <span class="w-4 h-4 bg-green-500 rounded-full mr-3 animate-pulse"></span>
                 SOLICITUDES EN VIVO
             </h2>
-            <p class="text-gray-600 mb-10 font-medium">Actividad reciente de nuestra comunidad viajera.</p>
-            
-            <div id="solicitudes-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                </div>
+            <div id="solicitudes-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            </div>
         </div>
     </section>
 
-    <footer class="bg-oser-dark text-white py-12 text-center">
-        <p class="font-medium opacity-80">&copy; 2024 OserTravel. Todos los derechos reservados.</p>
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+                <div>
+                    <a href="#" class="text-2xl font-black text-white tracking-tighter mb-4 block">
+                        Oser<span class="text-blue-500">Travel</span>.
+                    </a>
+                    <p class="text-sm leading-relaxed text-slate-400 mb-6">
+                        Tu aliado confiable para explorar el mundo sin fronteras. Gestión experta de visas y
+                        experiencias de viaje inolvidables.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://anthonywpv.github.io/curriculum/"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://anthonywpv.github.io/curriculum/"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://anthonywpv.github.io/curriculum/"
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-400 hover:text-white transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Explora</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#inicio" class="hover:text-blue-400 transition">Inicio</a></li>
+                        <li><a href="#destinos" class="hover:text-blue-400 transition">Destinos Populares</a></li>
+                        <li><a href="#paquetes" class="hover:text-blue-400 transition">Paquetes Todo Incluido</a></li>
+                        <li><a href="#experiencias" class="hover:text-blue-400 transition">Trámites en Vivo</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Servicios</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-blue-400 transition">Visa Schengen</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Visa Americana</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Seguros de Viaje</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Asesoría Legal</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Contacto</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-500"></i>
+                            <span>Av. Amazonas y Naciones Unidas, Edif. Torre Metrópoli, Quito, Ecuador.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-500"></i>
+                            <span>+593 99 999 9999</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-500"></i>
+                            <span>info@osertravel.ec</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+                <p>&copy; 2024 OserTravel S.A. Todos los derechos reservados.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="https://anthonywpv.github.io/curriculum/" class="hover:text-white transition">Términos y Condiciones</a>
+                    <a href="https://anthonywpv.github.io/curriculum/" class="hover:text-white transition">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
     </footer>
 
+    <div id="modalReserva" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="cerrarModalReserva()"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md mx-auto mt-20 p-8 animate-fade-in-up">
+            <button onclick="cerrarModalReserva()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i
+                    class="fas fa-times text-xl"></i></button>
+            <h3 class="text-2xl font-black text-slate-900 mb-2">Reservar Cupo</h3>
+            <p class="text-blue-600 font-bold mb-6" id="modalTituloPaquete">Paquete</p>
+
+            <form id="formReserva" class="space-y-4">
+                <input type="hidden" id="nombrePaqueteHidden">
+                <div>
+                    <label class="text-sm font-bold text-slate-700">Nombres</label>
+                    <input type="text" id="reservaNombres" required
+                        class="w-full px-4 py-2 border rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="text-sm font-bold text-slate-700">Apellidos</label>
+                    <input type="text" id="reservaApellidos" required
+                        class="w-full px-4 py-2 border rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="text-sm font-bold text-slate-700">Correo</label>
+                    <input type="email" id="reservaCorreo" required
+                        class="w-full px-4 py-2 border rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="text-sm font-bold text-slate-700">Celular</label>
+                    <input type="tel" id="reservaCelular" required
+                        class="w-full px-4 py-2 border rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="text-sm font-bold text-slate-700">País de Residencia</label>
+                    <select id="reservaPais" required class="w-full px-4 py-2 border rounded-lg outline-none">
+                        <option value="">Seleccione su país</option>
+                    </select>
+                </div>
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow-lg mt-4">CONFIRMAR
+                    RESERVA</button>
+            </form>
+        </div>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
-  </body>
+</body>
+
 </html>
