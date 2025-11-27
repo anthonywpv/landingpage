@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+/* Configuración del Tema */
+@theme {
+    --font-sans: 'Inter', sans-serif;
+    
+    --color-oser-dark: #0f172a;
+    --color-oser-blue: #1e3a8a;
+    --color-oser-light: #f8fafc;
+    --color-oser-accent: #3b82f6;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-fade-in-up {
+    animation-name: fadeInUp;
+    animation-duration: 0.8s;
+    animation-fill-mode: both;
+}
+
+/* Estilos Base */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-oser-light);
+    color: var(--color-oser-dark);
+    /* Esto previene el parpadeo blanco en cargas lentas */
+    opacity: 0; 
+    animation: fadeInPage 0.5s ease-in forwards;
+}
+
+@keyframes fadeInPage {
+    to { opacity: 1; }
+}
+
+/* Utilidad para ocultar elementos dinámicos del formulario */
+.hidden {
+    display: none !important;
+}
