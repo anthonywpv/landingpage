@@ -1,23 +1,98 @@
 import './style.css'
-import { enviarSolicitud, obtenerSolicitudes } from './services/firebase.js'
+import { 
+    enviarSolicitud, 
+    obtenerSolicitudes, 
+    obtenerCupos, 
+    actualizarCupo 
+} from './services/firebase.js'
 
-// --- ESTADO Y CUPOS ---
-const mapaCupos = {
-    'Caribe Relax': 'cupos-Caribe',
-    'Mágico Disney': 'cupos-Disney',
-    'Eurotour 2025': 'cupos-Europa',
-    'Crucero Bahamas': 'cupos-Crucero'
+// --- CONFIGURACIÓN DE PAQUETES ---
+// Usamos IDs simples para la base de datos (sin espacios ni tildes)
+const paquetesConfig = {
+    'Caribe Relax': { id: 'caribe', spanId: 'cupos-Caribe' },
+    'Mágico Disney': { id: 'disney', spanId: 'cupos-Disney' },
+    'Eurotour 2025': { id: 'europa', spanId: 'cupos-Europa' },
+    'Crucero Bahamas': { id: 'crucero', spanId: 'cupos-Crucero' }
 };
 
-const inventario = {
-    'Caribe Relax': 5,
-    'Mágico Disney': 5,
-    'Eurotour 2025': 5,
-    'Crucero Bahamas': 5
+// Inventario Local (Se sincronizará con Firebase)
+let inventario = {
+    caribe: 5,
+    disney: 5,
+    europa: 5,
+    crucero: 5
 };
 
-// --- MODAL FUNCTIONS (EXPUESTAS A WINDOW) ---
+// --- SINCRONIZACIÓN INICIAL (GET) ---
+async function sincronizarCupos() {
+    try {
+        const cuposRemotos = await obtenerCupos();
+        
+        if (cuposRemotos) {
+            // Si ya existen en Firebase, usamos esos datos
+            inventario = { ...inventario, ...cuposRemotos };
+        } else {
+            // Si es la primera vez (null), inicializamos Firebase con los 5 por defecto
+            // Esto es opcional, pero ayuda a que la DB tenga estructura
+            Object.keys(inventario).forEach(key => {
+                actualizarCupo(key, 5);
+            });
+        }
+        
+        // Actualizamos la vista HTML con los datos reales
+        actualizarVistaTodo();
+    } catch (error) {
+        console.error("Error sincronizando cupos:", error);
+    }
+}
+
+function actualizarVistaTodo() {
+    Object.keys(paquetesConfig).forEach(nombreReal => {
+        const config = paquetesConfig[nombreReal];
+        const cantidad = inventario[config.id];
+        actualizarDOMCupo(config.spanId, cantidad, nombreReal);
+    });
+}
+
+function actualizarDOMCupo(spanId, cantidad, nombrePaquete) {
+    const span = document.getElementById(spanId);
+    if (!span) return;
+
+    span.innerText = cantidad;
+    
+    // Lógica visual de "Agotado"
+    if (cantidad <= 0) {
+        const badge = span.parentElement;
+        if(badge) {
+            badge.classList.replace('bg-red-600', 'bg-gray-600');
+            badge.innerText = '¡Agotado!';
+        }
+        
+        // Deshabilitar botón específico
+        const botones = document.querySelectorAll('button');
+        botones.forEach(btn => {
+            // Buscamos el botón que abre este paquete específico
+            if(btn.onclick && btn.outerHTML.includes(nombrePaquete)) {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed', 'bg-gray-800');
+                btn.classList.remove('bg-slate-900', 'hover:bg-slate-700');
+                btn.innerText = 'Sold Out';
+            }
+        });
+    }
+}
+
+// --- MODAL FUNCTIONS (Globales) ---
 window.abrirModalReserva = (paquete) => {
+    const config = paquetesConfig[paquete];
+    if (!config) return;
+
+    // Validación extra antes de abrir
+    if (inventario[config.id] <= 0) {
+        alert("Lo sentimos, este paquete ya está agotado.");
+        return;
+    }
+
     const modal = document.getElementById('modalReserva');
     if(modal) {
         modal.classList.remove('hidden');
@@ -31,19 +106,19 @@ window.cerrarModalReserva = () => {
     if(modal) modal.classList.add('hidden');
 };
 
-// --- LISTA DE PAÍSES ---
+// --- POBLAR PAÍSES ---
 const paisesLatam = [
     "Ecuador", "Colombia", "Perú", "Argentina", "Chile", "México", 
     "Estados Unidos", "España", "Brasil", "Bolivia", "Uruguay", 
     "Paraguay", "Panamá", "Costa Rica", "República Dominicana", "Venezuela"
 ];
 
-// --- POBLAR DROPDOWNS ---
 const selectPaisGeneral = document.getElementById('pais');
 const selectPaisReserva = document.getElementById('reservaPais');
 
 function poblarSelect(select) {
     if(select) {
+        select.innerHTML = '<option value="">Seleccione su país</option>';
         paisesLatam.sort().forEach(pais => {
             const option = document.createElement('option');
             option.value = pais;
@@ -56,67 +131,68 @@ function poblarSelect(select) {
 poblarSelect(selectPaisGeneral);
 poblarSelect(selectPaisReserva);
 
-// --- FORMULARIO RESERVA ---
+// --- LÓGICA DE RESERVA (MODAL) ---
 const formReserva = document.getElementById('formReserva');
 if (formReserva) {
     formReserva.addEventListener('submit', async (e) => {
         e.preventDefault();
         
-        const paquete = document.getElementById('nombrePaqueteHidden').value;
-        const nombres = document.getElementById('reservaNombres').value;
-        const apellidos = document.getElementById('reservaApellidos').value;
-        const correo = document.getElementById('reservaCorreo').value; 
-        const celular = document.getElementById('reservaCelular').value; 
-        const pais = document.getElementById('reservaPais').value;
+        const nombrePaquete = document.getElementById('nombrePaqueteHidden').value;
+        const config = paquetesConfig[nombrePaquete];
+        
+        // Validación de seguridad
+        if (!config || inventario[config.id] <= 0) {
+            alert("Error: Paquete no válido o agotado.");
+            return;
+        }
 
-        if (inventario[paquete] > 0) {
-            inventario[paquete]--;
-            actualizarVisualizacionCupos(paquete);
+        const btn = formReserva.querySelector('button');
+        const originalText = btn.innerText;
+        btn.innerText = 'Procesando...';
+        btn.disabled = true;
 
+        try {
+            // 1. Actualizar estado local
+            inventario[config.id]--;
+            actualizarVistaTodo(); // Reflejar cambio inmediato en UI
+
+            // 2. Actualizar en Firebase (Base de Datos Realtime)
+            await actualizarCupo(config.id, inventario[config.id]);
+
+            // 3. Guardar la solicitud/reserva
             const solicitud = {
-                nombres, apellidos, correo, celular,
-                pais: pais,
-                tramite: `Reserva: ${paquete}`,
+                nombres: document.getElementById('reservaNombres').value,
+                apellidos: document.getElementById('reservaApellidos').value,
+                correo: document.getElementById('reservaCorreo').value, // Privado
+                celular: document.getElementById('reservaCelular').value, // Privado
+                pais: document.getElementById('reservaPais').value,
+                tramite: `Reserva: ${nombrePaquete}`,
                 fecha: new Date().toLocaleDateString(),
                 timestamp: Date.now(),
                 tipo: 'reserva'
             };
 
-            try {
-                await enviarSolicitud(solicitud);
-                alert(`¡Reserva Confirmada!`);
-                window.cerrarModalReserva();
-                formReserva.reset();
-                renderizarSolicitudes();
-            } catch (error) { alert('Error al reservar'); }
-        } else {
-            alert('Agotado.');
+            await enviarSolicitud(solicitud);
+
+            alert(`¡Reserva Confirmada! Quedan ${inventario[config.id]} cupos.`);
+            window.cerrarModalReserva();
+            formReserva.reset();
+            renderizarSolicitudes(); // Actualizar lista "En Vivo"
+
+        } catch (error) {
+            console.error(error);
+            alert('Hubo un error al procesar la reserva. Intenta de nuevo.');
+            // Revertir en caso de error (Optimistic UI rollback)
+            inventario[config.id]++;
+            actualizarVistaTodo();
+        } finally {
+            btn.innerText = originalText;
+            btn.disabled = false;
         }
     });
 }
 
-function actualizarVisualizacionCupos(paquete) {
-    const idSpan = mapaCupos[paquete];
-    const cantidad = inventario[paquete];
-    const span = document.getElementById(idSpan);
-    if (span) {
-        span.innerText = cantidad;
-        if (cantidad === 0) {
-            span.parentElement.classList.replace('bg-red-600', 'bg-gray-600');
-            span.parentElement.innerText = 'Agotado';
-            const botones = document.querySelectorAll('button');
-            botones.forEach(btn => {
-                if(btn.onclick && btn.outerHTML.includes(paquete)) {
-                    btn.disabled = true;
-                    btn.classList.add('opacity-50', 'cursor-not-allowed');
-                    btn.innerText = 'Sold Out';
-                }
-            });
-        }
-    }
-}
-
-// --- FORMULARIO GENERAL ---
+// --- FORMULARIO GENERAL (Lógica de siempre) ---
 const formGeneral = document.getElementById('visaForm');
 const selectTramite = document.getElementById('tramite');
 
@@ -132,45 +208,58 @@ if (selectTramite) {
 if (formGeneral) {
     formGeneral.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const nombres = document.getElementById('nombres').value;
-        const apellidos = document.getElementById('apellidos').value;
-        const correo = document.getElementById('correo').value;
-        const telefono = document.getElementById('telefono').value;
-        const pais = selectPaisGeneral.value;
-        const base = selectTramite.value;
         
+        const btn = formGeneral.querySelector('button');
+        const originalText = btn.innerText;
+        btn.innerText = 'Enviando...';
+        btn.disabled = true;
+
+        const base = selectTramite.value;
         let final = base;
         let detalle = "";
+        
         if(base === 'Visa') final = `Visa ${document.getElementById('tipo-visa').value}`;
         if(base === 'Otros') detalle = document.getElementById('detalle-otros').value;
 
         const solicitud = {
-            nombres, apellidos, correo, telefono, pais,
-            tramite: final, detalle,
+            nombres: document.getElementById('nombres').value,
+            apellidos: document.getElementById('apellidos').value,
+            correo: document.getElementById('correo').value,
+            telefono: document.getElementById('telefono').value,
+            pais: selectPaisGeneral.value,
+            tramite: final,
+            detalle: detalle,
             fecha: new Date().toLocaleDateString(),
             timestamp: Date.now()
         };
 
         try {
             await enviarSolicitud(solicitud);
-            alert('Consulta enviada.');
+            alert('Consulta enviada con éxito.');
             formGeneral.reset();
             document.getElementById('opciones-visa').classList.add('hidden');
             document.getElementById('opciones-otros').classList.add('hidden');
             renderizarSolicitudes();
-        } catch (e) { alert('Error'); }
+        } catch (e) { 
+            alert('Error al enviar'); 
+        } finally {
+            btn.innerText = originalText;
+            btn.disabled = false;
+        }
     });
 }
 
-// --- RENDERIZADO DE SOLICITUDES ---
+// --- RENDERIZADO DE SOLICITUDES (CON TUS ÍCONOS) ---
 async function renderizarSolicitudes() {
     const container = document.getElementById('solicitudes-container');
     if (!container) return;
+    
     try {
         const datos = await obtenerSolicitudes();
         container.innerHTML = '';
+        
         if (!datos) {
-            container.innerHTML = '<p class="col-span-full text-center">Sin actividad reciente.</p>';
+            container.innerHTML = '<p class="col-span-full text-center text-gray-500">Sin actividad reciente.</p>';
             return;
         }
 
@@ -178,6 +267,7 @@ async function renderizarSolicitudes() {
             const card = document.createElement('div');
             card.className = 'bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex items-start space-x-3 animate-fade-in-up';
             
+            // Iconos Bonitos
             let iconClass = 'fa-paper-plane';
             let bgClass = 'bg-blue-100 text-blue-800'; 
             
@@ -198,7 +288,7 @@ async function renderizarSolicitudes() {
             }
 
             card.innerHTML = `
-                <div class="flex-shrink-0 w-12 h-12 rounded-full ${bgClass} flex items-center justify-center text-xl">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full ${bgClass} flex items-center justify-center">
                     <i class="fas ${iconClass}"></i>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -207,9 +297,9 @@ async function renderizarSolicitudes() {
                         <span class="text-xs text-gray-400">${sol.fecha}</span>
                     </div>
                     <div class="text-xs text-gray-500 mt-1">
-                        <i class="fas fa-globe-americas mr-1 text-slate-400"></i> ${sol.pais}
+                        <i class="fas fa-globe-americas mr-1 text-slate-400"></i> ${sol.pais || 'Web'}
                     </div>
-                    <span class="text-xs font-bold mt-1 block text-slate-600">
+                    <span class="text-xs font-bold mt-1 block text-slate-600 truncate">
                         ${tramiteStr}
                     </span>
                 </div>
@@ -219,4 +309,8 @@ async function renderizarSolicitudes() {
     } catch (e) { console.error(e); }
 }
 
-document.addEventListener('DOMContentLoaded', renderizarSolicitudes);
+// INICIALIZACIÓN
+document.addEventListener('DOMContentLoaded', () => {
+    sincronizarCupos(); // Cargar inventario real
+    renderizarSolicitudes(); // Cargar lista
+});
